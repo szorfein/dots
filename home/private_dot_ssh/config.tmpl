@@ -16,4 +16,8 @@ Host 127.0.0.1
 Host {{ pass "duplicity/server" }}
   IdentitiesOnly yes
   IdentityFile ~/.ssh/duplicity
+
+Host codeberg.org
+  IdentitiesOnly yes
+  IdentityFile ~/.ssh/codeberg
 {{- end }}

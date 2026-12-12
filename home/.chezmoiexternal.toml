@@ -1,4 +1,9 @@
-{{ if .personal -}}
+{{ if eq .name "szorfein" -}}
+[".password-store"]
+    type = "git-repo"
+    url = "ssh://git@codeberg.org/szorfein/horcrux.git"
+    refreshPeriod = "0"
+{{ end -}}
 [".dotfiles"]
     type = "git-repo"
     {{ if eq .wm "awm-m3" -}}
@@ -9,17 +14,3 @@
     url = "https://github.com/szorfein/dotfiles"
     {{ end -}}
     refreshPeriod = "0"
-{{ else -}}
-[".dotfiles"]
-    type = "archive"
-    {{ if eq .wm "awm-m2" -}}
-    url = "https://github.com/szorfein/dotfiles-awesome/archive/refs/heads/main.tar.gz"
-    {{ else if eq .wm "awm-m3" -}}
-    url = "https://github.com/szorfein/dotfiles-awesome-m3/archive/refs/heads/main.tar.gz"
-    {{ else -}}
-    url = "https://github.com/szorfein/dotfiles/archive/refs/heads/main.tar.gz"
-    {{ end -}}
-    exact = true
-    stripComponents = 1
-    refreshPeriod = "168h"
-{{ end -}}

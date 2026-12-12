@@ -7,7 +7,7 @@ set -o errexit -o nounset
 
 if [ -f ~/.password-store/duplicity/server.gpg ]; then
     # e.g SERVER="ip_addr"
-    SERVER={{- pass "duplicity/server" | quote }}
+    SERVER={{ pass "duplicity/server" | quote }}
 fi
 
 BACKUP_FILE="/tmp/backup.filter"

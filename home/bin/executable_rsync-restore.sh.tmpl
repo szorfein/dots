@@ -4,9 +4,9 @@ set -o errexit
 
 if [ -f ~/.password-store/duplicity/server.gpg ]; then
     # e.g SERVER="ip_addr"
-    SERVER={{- pass "duplicity/server" | quote }}
+    SERVER={{ pass "duplicity/server" | quote }}
 fi
 
-rsync -aAXvP -e "ssh -i $HOME/.ssh/rsync" \
+rsync -aAXvP -e "ssh -i $HOME/.ssh/duplicity" \
     --bwlimit=400 \
     "backup@${SERVER}:backups/" "$HOME/"

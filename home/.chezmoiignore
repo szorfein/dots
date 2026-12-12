@@ -7,6 +7,10 @@ scripts
 {{- if ne .name "szorfein" }}
 .ssh/duplicity
 .ssh/duplicity.pub
+.ssh/codeberg
+.ssh/codeberg.pub
+.ssh/github
+.ssh/github.pub
 bin/duplicity-backup.sh
 bin/rsync-backup.sh
 bin/rsync-restore.sh
